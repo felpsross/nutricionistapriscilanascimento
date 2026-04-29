@@ -1,0 +1,1703 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priscila Nascimento · Nutricionista CRN 21100552 | Maricá RJ</title>
+  <meta name="description" content="Priscila Nascimento, nutricionista CRN 21100552 em Maricá RJ. Consultas presenciais e online. Agende sua avaliação nutricional personalizada.">
+  <meta name="theme-color" content="#08060E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,200;0,300;0,400;1,200;1,300;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --bg:        #08060E;
+      --surface:   #100C1C;
+      --card:      #1A1428;
+      --fg:        #E7E5E4;
+      --accent:    #A855F7;
+      --border:    rgba(255, 255, 255, 0.08);
+      --ease:      cubic-bezier(0.4, 0, 0.2, 1);
+      --t:         300ms;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* ─── NOISE OVERLAY ──────────────────────────────────── */
+    #noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 250px 250px;
+    }
+
+    /* ─── JAGGED / SCALLOPED BORDER ──────────────────────── */
+    .jagged-top {
+      position: relative;
+    }
+    .jagged-top::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: 0; right: 0;
+      height: 12px;
+      background: var(--surface);
+      -webkit-mask-image: radial-gradient(circle at 10px 100%, transparent 0, transparent 7px, black 7px);
+              mask-image: radial-gradient(circle at 10px 100%, transparent 0, transparent 7px, black 7px);
+      -webkit-mask-size: 20px 12px;
+              mask-size: 20px 12px;
+      -webkit-mask-repeat: repeat-x;
+              mask-repeat: repeat-x;
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: 'Newsreader', serif;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+    h3 { font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
+    em { font-style: italic; font-weight: 200; }
+
+    .section-label {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────────── */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    section { padding: 108px 0; }
+
+    /* ─── BUTTONS ─────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 30px;
+      border-radius: 9999px;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform var(--t) var(--ease),
+                  background var(--t) var(--ease),
+                  box-shadow var(--t) var(--ease),
+                  border-color var(--t) var(--ease),
+                  color var(--t) var(--ease);
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-lime {
+      background: var(--accent);
+      color: #1C1917;
+      border-color: var(--accent);
+    }
+    .btn-lime:hover {
+      background: #9333EA;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(168,85,247,0.22);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── STATUS DOT ─────────────────────────────────────── */
+    .dot-live {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: blink 2.2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* ═══════════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 20px 0;
+      transition: background var(--t) var(--ease),
+                  backdrop-filter var(--t) var(--ease),
+                  border-color var(--t) var(--ease),
+                  padding var(--t) var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.is-scrolled {
+      background: rgba(8,6,14,0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom-color: var(--border);
+      padding: 12px 0;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo-circle {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+      position: relative;
+    }
+    .nav-logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+    }
+    .nav-logo-text {
+      font-family: 'Newsreader', serif;
+      font-weight: 300;
+      font-size: 17px;
+      color: var(--fg);
+      letter-spacing: -0.02em;
+    }
+
+    /* Pill nav */
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(231,229,228,0.04);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 5px;
+      backdrop-filter: blur(8px);
+    }
+    .nav-pill a {
+      padding: 8px 18px;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(231,229,228,0.65);
+      transition: background var(--t) var(--ease),
+                  color var(--t) var(--ease),
+                  opacity var(--t) var(--ease);
+    }
+    .nav-pill a:hover {
+      background: var(--fg);
+      color: var(--bg);
+      opacity: 1;
+    }
+
+    /* Mobile hamburger */
+    .nav-burger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--fg);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      display: none;
+    }
+    .nav-drawer.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 68px; left: 14px; right: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      z-index: 300;
+    }
+    .nav-drawer a {
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--fg);
+      transition: background var(--t) var(--ease);
+    }
+    .nav-drawer a:hover { background: rgba(231,229,228,0.06); }
+
+    /* ═══════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════ */
+    .hero {
+      padding: 128px 0 88px;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    /* Left */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(168,85,247,0.08);
+      border: 1px solid rgba(168,85,247,0.18);
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 30px;
+    }
+    .hero h1 { margin-bottom: 22px; }
+    .hero-sub {
+      font-size: 17px;
+      color: rgba(231,229,228,0.58);
+      line-height: 1.75;
+      margin-bottom: 38px;
+      max-width: 460px;
+    }
+
+    /* Social proof */
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+    .hero-avatars {
+      display: flex;
+    }
+    .hero-av {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg);
+      opacity: 0.92;
+      overflow: hidden;
+      position: relative;
+      margin-left: -9px;
+    }
+    .hero-av:first-child { margin-left: 0; }
+    .hero-av img {
+      position: absolute;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-proof-text { font-size: 14px; color: rgba(231,229,228,0.55); }
+    .hero-proof-text strong { color: var(--fg); font-weight: 600; }
+
+    /* CTAs */
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-ctas .btn-lime { font-size: 16px; padding: 16px 34px; }
+
+    /* Right — image */
+    .hero-img-wrap {
+      position: relative;
+    }
+    .hero-img-box {
+      border-radius: 9rem 9rem 24px 24px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--card);
+      position: relative;
+    }
+    .hero-img-box img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #1E1030 0%, #100C1C 55%, #261540 100%);
+      gap: 16px;
+    }
+    .hero-img-placeholder svg { opacity: 0.15; }
+    .hero-img-placeholder span {
+      font-family: monospace;
+      font-size: 11px;
+      color: rgba(231,229,228,0.2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .hero-img-fade {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Sticky note */
+    .hero-sticky {
+      position: absolute;
+      bottom: -18px;
+      left: -28px;
+      background: var(--accent);
+      color: #1C1917;
+      padding: 20px 24px;
+      border-radius: 14px;
+      font-family: 'Newsreader', serif;
+      font-weight: 300;
+      font-size: 19px;
+      line-height: 1.25;
+      transform: rotate(6deg);
+      transform-origin: bottom left;
+      box-shadow: 6px 10px 40px rgba(168,85,247,0.12);
+      transition: transform var(--t) var(--ease);
+      max-width: 195px;
+      z-index: 2;
+    }
+    .hero-sticky:hover { transform: rotate(0deg); }
+    .hero-sticky small {
+      display: block;
+      font-family: 'Instrument Sans', sans-serif;
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 10px;
+      opacity: 0.7;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       METHOD — FOLDER TABS
+    ═══════════════════════════════════════════════════════ */
+    .method { background: transparent; }
+    .method-header { text-align: center; margin-bottom: 44px; }
+
+    .tabs-shell { position: relative; }
+
+    .tabs-nav {
+      display: flex;
+      gap: 3px;
+      padding: 0 20px;
+      margin-bottom: -2px;
+      position: relative;
+      z-index: 2;
+    }
+    .tab-btn {
+      padding: 13px 30px;
+      border-radius: 12px 12px 0 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-bottom-color: transparent;
+      color: rgba(231,229,228,0.45);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--t) var(--ease),
+                  color var(--t) var(--ease),
+                  transform var(--t) var(--ease),
+                  font-size var(--t) var(--ease);
+      position: relative;
+    }
+    .tab-btn:nth-child(1) { transform: rotate(-2deg); transform-origin: bottom center; }
+    .tab-btn:nth-child(2) { transform: rotate(-1deg); transform-origin: bottom center; }
+    .tab-btn:nth-child(3) { transform: rotate(1deg);  transform-origin: bottom center; }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #1C1917;
+      border-color: var(--accent);
+      font-weight: 700;
+      font-size: 15px;
+      transform: none;
+      z-index: 3;
+    }
+    .tab-btn:not(.active):hover {
+      background: var(--surface);
+      color: var(--fg);
+    }
+
+    /* Tab content */
+    .tabs-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0 24px 24px 24px;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Grid pattern */
+    .tabs-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(231,229,228,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(231,229,228,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    /* Jagged top (shows in gaps between tabs) */
+    .tabs-body::after {
+      content: '';
+      position: absolute;
+      top: -12px; left: 0; right: 0;
+      height: 12px;
+      background: var(--surface);
+      -webkit-mask-image: radial-gradient(circle at 10px 100%, transparent 0, transparent 6px, black 6px);
+              mask-image: radial-gradient(circle at 10px 100%, transparent 0, transparent 6px, black 6px);
+      -webkit-mask-size: 20px 12px;
+              mask-size: 20px 12px;
+      -webkit-mask-repeat: repeat-x;
+              mask-repeat: repeat-x;
+    }
+
+    .tab-pane {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+    .tab-pane.active {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      animation: fadein 300ms var(--ease);
+    }
+    @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .tab-pane-content h3 { margin-bottom: 18px; }
+    .tab-pane-content p {
+      font-size: 16px;
+      color: rgba(231,229,228,0.65);
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+    .tab-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .tab-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 15px;
+      color: rgba(231,229,228,0.75);
+    }
+    .tab-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      margin-top: 2px;
+      border-radius: 50%;
+      background: rgba(168,85,247,0.12)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A855F7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")
+        center / 11px no-repeat;
+      border: 1px solid rgba(168,85,247,0.25);
+    }
+    .tab-visual {
+      aspect-ratio: 4/3;
+      background: var(--card);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .tab-visual-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      opacity: 0.18;
+    }
+    .tab-visual-inner span {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+    .tab-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SHOWCASE GRID
+    ═══════════════════════════════════════════════════════ */
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+    .showcase-header p {
+      max-width: 300px;
+      text-align: right;
+      font-size: 15px;
+      color: rgba(231,229,228,0.5);
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .sc-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--card);
+      cursor: pointer;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .sc-card:nth-child(2) { transform: translateY(-20px); }
+    .sc-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .sc-card:not(:nth-child(2)):hover { transform: translateY(-6px); }
+    .sc-card:nth-child(2):hover { transform: translateY(-26px); }
+
+    .sc-bg {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 600ms var(--ease);
+    }
+    .sc-card:hover .sc-bg { transform: scale(1.04); }
+
+    /* Placeholder gradients per card */
+    .sc-bg-1 { background: linear-gradient(145deg, #2a1545 0%, #150a30 100%); }
+    .sc-bg-2 { background: linear-gradient(145deg, #1e0a3a 0%, #120622 100%); }
+    .sc-bg-3 { background: linear-gradient(145deg, #301050 0%, #1a0838 100%); }
+
+    .sc-bg svg { opacity: 0.22; }
+    .sc-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sc-label {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: rgba(0,0,0,0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 5px 11px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sc-fig { font-family: monospace; font-size: 10px; color: rgba(231,229,228,0.55); letter-spacing: 0.08em; }
+
+    .sc-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 22px 22px;
+      background: linear-gradient(to top, rgba(12,10,9,0.95) 0%, transparent 100%);
+    }
+    .sc-title {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 21px;
+      color: var(--fg);
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+    .sc-sub { font-size: 13px; color: rgba(231,229,228,0.45); }
+
+    /* ═══════════════════════════════════════════════════════
+       STICKY NOTE CTA
+    ═══════════════════════════════════════════════════════ */
+    .sticky-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 60px 28px;
+    }
+    .sticky-cta {
+      background: var(--accent);
+      color: #1C1917;
+      padding: 56px 60px;
+      border-radius: 24px;
+      transform: rotate(2deg);
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+      max-width: 680px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(168,85,247,0.1);
+    }
+    .sticky-cta:hover { transform: rotate(0deg) scale(1.02); box-shadow: 0 28px 80px rgba(168,85,247,0.16); }
+    .sticky-cta h2 { color: #1C1917; margin-bottom: 14px; }
+    .sticky-cta p {
+      font-size: 17px;
+      color: rgba(28,25,23,0.68);
+      line-height: 1.72;
+      margin-bottom: 38px;
+    }
+    .sticky-cta .btn-dark {
+      background: #25D366;
+      color: #fff;
+      border-color: #25D366;
+    }
+    .sticky-cta .btn-dark:hover { background: #1aad52; box-shadow: 0 6px 24px rgba(37,211,102,0.35); }
+    .sticky-foot {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(28,25,23,0.18);
+      font-size: 14px;
+      color: rgba(28,25,23,0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════════════════ */
+    .testimonials-header { text-align: center; margin-bottom: 58px; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 38px;
+      transition: border-color var(--t) var(--ease), transform var(--t) var(--ease);
+    }
+    .testi-card:hover { border-color: rgba(168,85,247,0.2); transform: translateY(-5px); }
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 18px; }
+    .star { color: var(--accent); font-size: 15px; }
+    .testi-quote {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-size: 72px;
+      line-height: 0.6;
+      color: var(--accent);
+      opacity: 0.45;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .testi-text {
+      font-family: 'Newsreader', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--fg);
+      margin-bottom: 30px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 13px; }
+    .testi-av {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg);
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .testi-av img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .testi-name { font-size: 15px; font-weight: 600; color: var(--fg); }
+    .testi-meta { font-size: 13px; color: rgba(231,229,228,0.38); }
+
+    /* ═══════════════════════════════════════════════════════
+       FAQ
+    ═══════════════════════════════════════════════════════ */
+    .faq-header { text-align: center; margin-bottom: 58px; }
+    .faq-list { max-width: 740px; margin: 0 auto; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    /* scalloped divider on each FAQ item's bottom border */
+    .faq-item::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0; right: 0;
+      height: 6px;
+      -webkit-mask-image: radial-gradient(circle at 10px 0, transparent 0, transparent 4px, black 4px);
+              mask-image: radial-gradient(circle at 10px 0, transparent 0, transparent 4px, black 4px);
+      -webkit-mask-size: 20px 6px;
+              mask-size: 20px 6px;
+      -webkit-mask-repeat: repeat-x;
+              mask-repeat: repeat-x;
+      background: rgba(255,255,255,0.05);
+      pointer-events: none;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--fg);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      transition: color var(--t) var(--ease);
+    }
+    .faq-q:hover { color: var(--accent); }
+
+    .faq-icon {
+      width: 28px; height: 28px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      transition: background var(--t) var(--ease),
+                  border-color var(--t) var(--ease),
+                  color var(--t) var(--ease),
+                  transform var(--t) var(--ease);
+    }
+    .faq-item.open .faq-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1C1917;
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 380ms var(--ease);
+    }
+    .faq-body-inner {
+      padding-bottom: 26px;
+      font-size: 16px;
+      line-height: 1.82;
+      color: rgba(231,229,228,0.62);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════ */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 64px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .footer-logo-link {
+      font-family: 'Newsreader', serif;
+      font-weight: 300;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 7px;
+    }
+    .footer-tagline { font-size: 13px; color: rgba(231,229,228,0.38); }
+
+    .footer-ctas-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-cta-label {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(231,229,228,0.3);
+    }
+    .footer-btn-row { display: flex; gap: 12px; }
+
+    .footer-right { text-align: right; }
+    .footer-crn {
+      font-family: monospace;
+      font-size: 12px;
+      color: rgba(231,229,228,0.38);
+      margin-bottom: 6px;
+    }
+    .footer-copy {
+      font-family: monospace;
+      font-size: 11px;
+      color: rgba(231,229,228,0.24);
+      line-height: 1.8;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       FLOATING WHATSAPP
+    ═══════════════════════════════════════════════════════ */
+    .wa-float {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      z-index: 500;
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 36px rgba(168,85,247,0.28);
+      text-decoration: none;
+      transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 14px 48px rgba(168,85,247,0.4); }
+    .wa-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(168,85,247,0.35);
+      animation: wa-pulse 3s ease-in-out infinite;
+    }
+    @keyframes wa-pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .wa-ring:nth-child(2) { animation-delay: 1.5s; }
+
+    /* ═══════════════════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE — 1024px (tablet)
+    ═══════════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .hero-grid { gap: 40px; }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid .testi-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .showcase-grid { gap: 14px; }
+      .tabs-body { padding: 44px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE — 768px (mobile/large phone)
+    ═══════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .wrap { padding: 0 20px; }
+      section { padding: 64px 0; }
+
+      /* Nav */
+      .nav-pill { display: none; }
+      .nav-cta  { display: none; }
+      .nav-burger { display: block; }
+
+      /* Hero */
+      .hero { padding: 88px 0 56px; min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-img-wrap { order: -1; }
+      .hero-img-box {
+        border-radius: 4rem 4rem 16px 16px;
+        max-height: 340px;
+      }
+      .hero-sticky {
+        left: -6px; bottom: -12px;
+        font-size: 15px; padding: 14px 16px;
+        max-width: 160px;
+      }
+      .hero-sub { max-width: 100%; font-size: 16px; }
+      .hero-proof { flex-wrap: wrap; gap: 10px; }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 15px !important;
+        padding: 15px 24px !important;
+      }
+
+      /* Tabs */
+      .tabs-nav {
+        padding: 0 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .tabs-nav::-webkit-scrollbar { display: none; }
+      .tab-btn {
+        padding: 10px 16px;
+        font-size: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .tab-btn.active { font-size: 12px; }
+      .tabs-body { padding: 28px 20px; border-radius: 0 14px 14px 14px; }
+      .tab-pane.active { grid-template-columns: 1fr; gap: 24px; }
+      .tab-visual { display: none; }
+
+      /* Showcase */
+      .showcase-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .showcase-header p { text-align: left; max-width: 100%; }
+      .showcase-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .sc-card:nth-child(2) { transform: none; }
+      .sc-card:nth-child(2):hover { transform: translateY(-6px); }
+      .sc-card:nth-child(3) {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        aspect-ratio: 16/9;
+      }
+
+      /* Sticky CTA */
+      .sticky-wrap { padding: 32px 16px; }
+      .sticky-cta {
+        padding: 36px 28px;
+        transform: rotate(0.8deg);
+      }
+      .sticky-cta .btn-dark {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Testimonials */
+      .testi-grid { grid-template-columns: 1fr; }
+      .testi-grid .testi-card:last-child { grid-column: auto; max-width: 100%; }
+      .testi-card { padding: 28px; }
+
+      /* FAQ */
+      .faq-q { font-size: 15px; padding: 20px 0; }
+
+      /* Footer */
+      .footer { padding: 48px 0; }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
+      }
+      .footer-right { text-align: center; }
+      .footer-btn-row { justify-content: center; flex-wrap: wrap; }
+
+      /* WhatsApp */
+      .wa-float { bottom: 18px; right: 16px; width: 54px; height: 54px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE — 480px (small phones)
+    ═══════════════════════════════════════════════════════ */
+    @media (max-width: 480px) {
+      .wrap { padding: 0 16px; }
+      section { padding: 52px 0; }
+
+      h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+      h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); }
+      h3 { font-size: clamp(1.3rem, 5.5vw, 1.8rem); }
+
+      /* Nav */
+      .nav-logo-text { font-size: 14px; }
+      .nav-logo-circle { width: 38px; height: 38px; }
+
+      /* Hero */
+      .hero { padding: 76px 0 48px; }
+      .hero-img-box { max-height: 280px; }
+      .hero-sticky { display: none; }
+      .hero-badge { font-size: 11px; padding: 6px 12px; }
+      .hero-sub { font-size: 15px; }
+      .hero-proof-text { font-size: 13px; }
+
+      /* Tabs */
+      .tab-btn { padding: 8px 12px; font-size: 11px; }
+
+      /* Showcase - single column on very small screens */
+      .showcase-grid { grid-template-columns: 1fr; }
+      .sc-card { aspect-ratio: 4/3; }
+      .sc-card:nth-child(3) { grid-column: auto; aspect-ratio: 4/3; }
+
+      /* Sticky CTA */
+      .sticky-cta { padding: 28px 20px; transform: none; }
+      .sticky-cta p { font-size: 15px; }
+
+      /* Testi */
+      .testi-card { padding: 22px 18px; }
+      .testi-text { font-size: 16px; }
+
+      /* FAQ */
+      .faq-q { font-size: 14px; }
+      .faq-body-inner { font-size: 14px; }
+
+      /* Footer */
+      .footer-btn-row { flex-direction: column; align-items: center; gap: 10px; }
+      .footer-btn-row .btn { width: 100%; justify-content: center; }
+
+      /* WhatsApp */
+      .wa-float { bottom: 16px; right: 12px; width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NOISE -->
+<div id="noise" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-row">
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-circle">
+          <img src="perfil-priscila.jpg" alt="Priscila Nascimento">
+        </div>
+        <span class="nav-logo-text">Priscila Nascimento</span>
+      </a>
+
+      <!-- Pill links (desktop) -->
+      <div class="nav-pill">
+        <a href="#metodo">Método</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <!-- Right actions -->
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="https://wa.me/5521964863962?text=Olá%20Priscila!%20Gostaria%20de%20agendar%20uma%20consulta!"
+           class="btn btn-lime nav-cta"
+           style="font-size:14px;padding:12px 22px;"
+           target="_blank" rel="noopener">
+          Agendar Consulta
+        </a>
+        <button class="nav-burger" id="burger" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="drawer">
+  <a href="#metodo">Método</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#faq">FAQ</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- LEFT: Content -->
+      <div class="reveal">
+        <div class="hero-badge">
+          <span class="dot-live"></span>
+          Agenda aberta · Maricá RJ
+        </div>
+
+        <h1>Nutrição que <em>transforma</em> seu corpo de dentro para fora</h1>
+
+        <p class="hero-sub">
+          Planos alimentares personalizados, baseados em ciência e adaptados à sua rotina. Resultados reais, sustentáveis e sem abrir mão do prazer de comer.
+        </p>
+
+        <!-- Social proof -->
+        <div class="hero-proof">
+          <div class="hero-avatars">
+            <div class="hero-av"><img src="cliente-1.jpg" alt="" style="object-position: center 18%;"></div>
+            <div class="hero-av"><img src="cliente-2.jpg" alt="" style="object-position: center 10%;"></div>
+            <div class="hero-av"><img src="cliente-3.png" alt="" style="object-position: center 28%;"></div>
+            <div class="hero-av"><img src="cliente-4.jpg" alt="" style="object-position: center 32%;"></div>
+            <div class="hero-av"><img src="cliente-5.jpg" alt="" style="object-position: center 8%;"></div>
+          </div>
+          <span class="hero-proof-text"><strong>+200 pacientes atendidas</strong> com resultados comprovados</span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="hero-ctas">
+          <a href="https://wa.me/5521964863962?text=Olá%20Priscila!%20Gostaria%20de%20agendar%20uma%20consulta!"
+             class="btn btn-lime"
+             target="_blank" rel="noopener">
+            <!-- WhatsApp icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            Agendar pelo WhatsApp
+          </a>
+          <a href="https://www.instagram.com/nutripriscilanascimento?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw=="
+             class="btn btn-outline"
+             target="_blank" rel="noopener">
+            <!-- Instagram icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            Ver no Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Image -->
+      <div class="hero-img-wrap reveal" style="transition-delay:140ms;">
+        <div class="hero-img-box">
+          <img src="perfil-priscila.jpg" alt="Priscila Nascimento — Nutricionista" style="object-position: center 42%;">
+          <div class="hero-img-fade"></div>
+        </div>
+
+        <!-- Sticky note -->
+        <div class="hero-sticky">
+          Resultados em 30 dias
+          <small>Garantia de evolução</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     METHOD — FOLDER TABS
+═══════════════════════════════════════════════════════ -->
+<section class="method" id="metodo">
+  <div class="wrap">
+
+    <div class="method-header reveal">
+      <span class="section-label">Fig. 01 — Metodologia</span>
+      <h2>Um método pensado <em>para você</em></h2>
+    </div>
+
+    <div class="tabs-shell reveal">
+      <!-- Tabs nav -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="avaliacao">Avaliação</button>
+        <button class="tab-btn" data-tab="plano">Plano Alimentar</button>
+        <button class="tab-btn" data-tab="acompanhamento">Acompanhamento</button>
+      </div>
+
+      <!-- Tab content -->
+      <div class="tabs-body">
+
+        <!-- Pane: Avaliação -->
+        <div class="tab-pane active" id="avaliacao">
+          <div class="tab-pane-content">
+            <h3>Avaliação <em>completa</em></h3>
+            <p>A primeira consulta é o alicerce de todo o processo. Analisamos composição corporal, histórico de saúde, hábitos e objetivos para construir uma visão real de onde você está.</p>
+            <ul class="tab-list">
+              <li>Anamnese nutricional detalhada</li>
+              <li>Avaliação de composição corporal</li>
+              <li>Análise de exames laboratoriais</li>
+              <li>Identificação de intolerâncias e alergias</li>
+            </ul>
+          </div>
+          <div class="tab-visual">
+            <img src="avaliacao.png" alt="Avaliação completa" style="object-position: center 30%;">
+          </div>
+        </div>
+
+        <!-- Pane: Plano Alimentar -->
+        <div class="tab-pane" id="plano">
+          <div class="tab-pane-content">
+            <h3>Plano <em>personalizado</em></h3>
+            <p>Cada plano é único. Desenvolvido com base nos seus resultados, preferências e rotina para garantir adesão real e resultados duradouros — sem sofrimento.</p>
+            <ul class="tab-list">
+              <li>Cardápio semanal adaptado à rotina</li>
+              <li>Opções de substituição flexíveis</li>
+              <li>Sugestões de suplementação quando necessário</li>
+              <li>Receitas práticas e saborosas</li>
+            </ul>
+          </div>
+          <div class="tab-visual">
+            <img src="plano-alimentar.png" alt="Plano personalizado" style="object-position: center 40%;">
+          </div>
+        </div>
+
+        <!-- Pane: Acompanhamento -->
+        <div class="tab-pane" id="acompanhamento">
+          <div class="tab-pane-content">
+            <h3>Acompanhamento <em>contínuo</em></h3>
+            <p>O suporte não termina na consulta. Monitoramos sua evolução e ajustamos o plano conforme necessário para que os resultados sejam sustentáveis no longo prazo.</p>
+            <ul class="tab-list">
+              <li>Retornos periódicos de reavaliação</li>
+              <li>Suporte via WhatsApp entre consultas</li>
+              <li>Ajustes no plano conforme evolução</li>
+              <li>Relatórios de progresso detalhados</li>
+            </ul>
+          </div>
+          <div class="tab-visual">
+            <img src="acompanhamento.png" alt="Acompanhamento contínuo" style="object-position: center 35%;">
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SHOWCASE GRID
+═══════════════════════════════════════════════════════ -->
+<section id="especialidades">
+  <div class="wrap">
+
+    <div class="showcase-header reveal">
+      <div>
+        <span class="section-label">Fig. 02 — Especialidades</span>
+        <h2>Áreas de <em>atuação</em></h2>
+      </div>
+      <p>Tratamentos especializados para cada fase e objetivo da sua vida</p>
+    </div>
+
+    <div class="showcase-grid">
+
+      <!-- Card 1 -->
+      <div class="sc-card reveal">
+        <div class="sc-bg sc-bg-1">
+          <img src="emagrecimento-saudavel.jpg" alt="Emagrecimento Saudável" style="object-position: center center;">
+        </div>
+        <div class="sc-label">
+          <span class="sc-fig">Fig. 01</span>
+          <span class="dot-live"></span>
+        </div>
+        <div class="sc-overlay">
+          <p class="sc-title">Emagrecimento <em>Saudável</em></p>
+          <p class="sc-sub">Perda de peso com qualidade de vida</p>
+        </div>
+      </div>
+
+      <!-- Card 2 — elevated -->
+      <div class="sc-card reveal" style="transition-delay:90ms;">
+        <div class="sc-bg sc-bg-2">
+          <img src="nutricao-esportiva.jpg" alt="Nutrição Esportiva" style="object-position: center 30%;">
+        </div>
+        <div class="sc-label">
+          <span class="sc-fig">Fig. 02</span>
+          <span class="dot-live"></span>
+        </div>
+        <div class="sc-overlay">
+          <p class="sc-title">Nutrição <em>Esportiva</em></p>
+          <p class="sc-sub">Performance e recuperação muscular</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="sc-card reveal" style="transition-delay:180ms;">
+        <div class="sc-bg sc-bg-3">
+          <img src="saude-mulher.jpg" alt="Saúde da Mulher" style="object-position: center 20%;">
+        </div>
+        <div class="sc-label">
+          <span class="sc-fig">Fig. 03</span>
+          <span class="dot-live"></span>
+        </div>
+        <div class="sc-overlay">
+          <p class="sc-title">Saúde da <em>Mulher</em></p>
+          <p class="sc-sub">TPM, menopausa e gestação</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     STICKY NOTE CTA
+═══════════════════════════════════════════════════════ -->
+<div class="sticky-wrap">
+  <div class="sticky-cta reveal">
+    <h2>Quer começar <em>hoje?</em></h2>
+    <p>Dê o primeiro passo para uma vida mais saudável e leve. Agende sua avaliação e receba um plano alimentar completamente personalizado — feito só para você.</p>
+    <a href="https://wa.me/5521964863962?text=Olá%20Priscila!%20Gostaria%20de%20agendar%20uma%20consulta!"
+       class="btn btn-dark"
+       target="_blank" rel="noopener">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      Chama no WhatsApp →
+    </a>
+    <div class="sticky-foot">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      Respondo em até 24h úteis · Atendimento presencial e online
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════════════ -->
+<section id="depoimentos">
+  <div class="wrap">
+
+    <div class="testimonials-header reveal">
+      <span class="section-label">Fig. 03 — Depoimentos</span>
+      <h2>O que dizem <em>minhas pacientes</em></h2>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card reveal">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Em 3 meses consegui resultados que nunca havia alcançado em anos de dietas restritivas. O plano da Priscila Nascimento é completamente diferente — eu como bem, não passo fome e perdi 8kg.</p>
+        <div class="testi-author">
+          <div class="testi-av"><img src="depoimento-ana.jpg" alt="Ana Clara M." style="object-position: center 18%;"></div>
+          <div>
+            <p class="testi-name">Ana Clara M.</p>
+            <p class="testi-meta">Emagrecimento · −8 kg em 90 dias</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" style="transition-delay:100ms;">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Minha performance nas corridas melhorou muito desde que comecei o acompanhamento. Aprendi a me alimentar para treinar melhor e recuperar mais rápido. Recomendo muito!</p>
+        <div class="testi-author">
+          <div class="testi-av"><img src="depoimento-rafael.jpg" alt="Rafael S." style="object-position: center 15%;"></div>
+          <div>
+            <p class="testi-name">Rafael S.</p>
+            <p class="testi-meta">Nutrição Esportiva · Corredor amador</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal" style="transition-delay:200ms;">
+        <div class="testi-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="testi-quote">"</span>
+        <p class="testi-text">Durante a gravidez estava muito ansiosa com alimentação. Priscila Nascimento me orientou com paciência e segurança. Me senti completamente acolhida e saudável durante todo o processo.</p>
+        <div class="testi-author">
+          <div class="testi-av"><img src="depoimento-juliana.jpg" alt="Juliana P." style="object-position: center 12%;"></div>
+          <div>
+            <p class="testi-name">Juliana P.</p>
+            <p class="testi-meta">Saúde da Mulher · Nutrição Gestacional</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="wrap">
+
+    <div class="faq-header reveal">
+      <span class="section-label">Fig. 04 — FAQ</span>
+      <h2>Perguntas <em>frequentes</em></h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Como funciona a primeira consulta?
+          <span class="faq-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            A primeira consulta dura entre 60 e 90 minutos. Conversamos sobre histórico de saúde, hábitos alimentares, rotina e objetivos. Também realizamos avaliação de composição corporal e analisamos exames recentes quando disponíveis. Ao final, você já sai com orientações iniciais.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          O atendimento é presencial ou online?
+          <span class="faq-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            Ofereço atendimento presencial em Maricá RJ e online para todo o Brasil. Nas consultas online utilizamos videoconferência e toda a documentação é enviada digitalmente. A qualidade do acompanhamento é a mesma em ambas as modalidades.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Em quanto tempo verei resultados?
+          <span class="faq-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            Os primeiros resultados costumam aparecer nas primeiras 3 a 4 semanas — melhora de energia, qualidade do sono e disposição. Resultados estéticos mais significativos geralmente se consolidam entre 60 e 90 dias, dependendo dos objetivos e do comprometimento com o plano.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          O plano alimentar é rígido e restritivo?
+          <span class="faq-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            Não! Trabalho com a abordagem da flexibilidade alimentar. O plano é estruturado, mas com opções de substituição para você se adaptar à rotina, viagens e compromissos sociais. A ideia é que a nutrição faça parte da sua vida — não que seja uma prisão.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">
+          Vocês aceitam convênio ou plano de saúde?
+          <span class="faq-icon">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-inner">
+            No momento, atendo no modelo particular. Porém, emito recibo para possível reembolso — verifique com seu plano de saúde se há cobertura para nutrição. Ofereço diferentes formas de pagamento para facilitar o acesso.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <a href="#" class="footer-logo-link">Priscila Nascimento</a>
+        <p class="footer-tagline">Nutricionista · CRN 21100552</p>
+        <p class="footer-tagline" style="margin-top:3px;">Maricá RJ · Brasil</p>
+      </div>
+
+      <!-- CTAs center -->
+      <div class="footer-ctas-center">
+        <span class="footer-cta-label">// fale comigo</span>
+        <div class="footer-btn-row">
+          <a href="https://wa.me/5521964863962?text=Olá%20Priscila!%20Gostaria%20de%20agendar%20uma%20consulta!"
+             class="btn btn-lime"
+             target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <a href="https://www.instagram.com/nutripriscilanascimento?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw=="
+             class="btn btn-outline"
+             target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="footer-right">
+        <p class="footer-crn">CRN 21100552 — Conselho Regional de Nutricionistas</p>
+        <p class="footer-copy">© 2026 Priscila Nascimento<br>Todos os direitos reservados</p>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════
+     FLOATING WHATSAPP
+═══════════════════════════════════════════════════════ -->
+<a href="https://wa.me/5521964863962?text=Olá%20Priscila!%20Gostaria%20de%20agendar%20uma%20consulta!"
+   class="wa-float"
+   target="_blank"
+   rel="noopener"
+   aria-label="Falar no WhatsApp">
+  <div class="wa-ring"></div>
+  <div class="wa-ring" style="animation-delay:.8s;"></div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+  </svg>
+</a>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+  /* ── Nav scroll ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('is-scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ── Mobile menu ── */
+  const burger  = document.getElementById('burger');
+  const drawer  = document.getElementById('drawer');
+  burger.addEventListener('click', () => drawer.classList.toggle('open'));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+  document.addEventListener('click', e => {
+    if (!burger.contains(e.target) && !drawer.contains(e.target)) drawer.classList.remove('open');
+  });
+
+  /* ── Folder tabs ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(id).classList.add('active');
+    });
+  });
+
+  /* ── FAQ accordion ── */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q    = item.querySelector('.faq-q');
+    const body = item.querySelector('.faq-body');
+    q.addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-body').style.maxHeight = '0';
+      });
+      if (!open) {
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
